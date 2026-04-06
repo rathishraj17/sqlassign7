@@ -1,0 +1,90 @@
+1. Create a procedure  without parameters to display student marks above 50.
+
+Use Products;
+
+CREATE TABLE Student (
+    StudentID INT PRIMARY KEY AUTO_INCREMENT,
+    Name VARCHAR(100),
+    Marks INT
+);
+
+INSERT INTO Student (Name, Marks) VALUES
+('Ravi', 45),
+('Priya', 78),
+('Arun', 55),
+('Divya', 90),
+('Kumar', 35);
+
+DELIMITER $$
+
+CREATE PROCEDURE GetStudentsAbove50()
+BEGIN
+    SELECT * 
+    FROM Student
+    WHERE Marks > 50;
+END $$
+
+DELIMITER ;
+
+CALL GetStudentsAbove50();
+
+2. Create a procedure to get input for student id and display that student details.
+
+CREATE TABLE Students (
+    StudentID INT PRIMARY KEY AUTO_INCREMENT,
+    Name VARCHAR(100),
+    Marks INT
+);
+
+INSERT INTO Students (Name, Marks) VALUES
+('Ravi', 45),
+('Priya', 78),
+('Arun', 55),
+('Divya', 90);
+
+DELIMITER $$
+
+CREATE PROCEDURE GetStudentByID(IN p_StudentID INT)
+BEGIN
+    SELECT *
+    FROM Students
+    WHERE StudentID = p_StudentID;
+END $$
+
+DELIMITER ;
+
+CALL GetStudentByID(2);
+
+3. Create a procedure to get input for student id and output as student name.
+
+Use Products;
+
+CREATE TABLE Studt (
+    StudentID INT PRIMARY KEY AUTO_INCREMENT,
+    Name VARCHAR(100),
+    Marks INT
+);
+
+INSERT INTO Studt (Name, Marks) VALUES
+('Ravi', 45),
+('Priya', 78),
+('Arun', 55),
+('Divya', 90);
+
+DELIMITER $$
+
+CREATE PROCEDURE GetStudentName(
+    IN p_StudentID INT,
+    OUT p_StudentName VARCHAR(100)
+)
+BEGIN
+    SELECT Name INTO p_StudentName
+    FROM Studt
+    WHERE StudentID = p_StudentID;
+END $$
+
+DELIMITER ;
+
+CALL GetStudentName(2, @StudentName);
+
+SELECT @StudentName;
